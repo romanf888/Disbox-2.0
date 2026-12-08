@@ -1,70 +1,45 @@
-# Disbox Web Client
+# Disbox 2.0 — Client Web Modernisé
 
-### Try Disbox here: https://disboxapp.github.io/web
+**Disbox 2.0** est un client web open-source de stockage cloud gratuit et illimité utilisant **Discord** comme espace de stockage, avec une interface sombre moderne, un chiffrement de bout en bout et des outils avancés de partage et d'intégration.
 
-This is the web client for the Disbox project.
+---
 
-Disbox is a cloud storage service that stores your files on discord. It bypasses the file size limit by splitting files into chunks, and wraps everything in a virtual file system.
+## ✨ Nouveautés & Fonctionnalités
 
-Using Discord allows for easy and secure logins, fast uploads and downloads, multiple drives, and easy access management.
+### 📁 Gestion de fichiers & Explorateur
+* **Interface moderne (Dark/Light)** : design épuré, colonnes adaptatives selon la résolution de l'écran, icônes vectorielles.
+* **Vue Liste & Vue Grille** : basculez en un clic entre le tableau détaillé et la vue en cartes.
+* **Glisser-Déposer (Drag & Drop)** : déposez un ou plusieurs fichiers directement dans la fenêtre pour les uploader.
+* **Upload de dossiers complets** : importez un dossier entier tout en recréant automatiquement son arborescence.
+* **Menu contextuel (Clic droit)** : *Aperçu, Modifier le texte, Lire dans le mini-lecteur, Télécharger, Télécharger en .ZIP, Partager, Renommer, Déplacer vers..., Favoris, Supprimer*.
+* **Sélection multiple & Actions groupées** : téléchargez une sélection en `.ZIP`, renommez en masse ou supprimez plusieurs éléments d'un coup.
+* **Corbeille temporaire (`.corbeille`)** : protège contre les suppressions accidentelles.
+* **Favoris & Filtres rapides** : filtrez par *Favoris, Photos, Vidéos, Docs* ou recherchez par extension (`ext:png`).
+* **Raccourcis clavier** : `Ctrl+A` (tout sélectionner), `F2` (renommer), `Suppr` (mettre à la corbeille).
 
-# Features
+### 🎬 Multimédia & Édition
+* **Prévisualisation directe** : visionneuse intégrée pour images, vidéos, audio, PDF et fichiers texte/code.
+* **Mini-lecteur Audio/Vidéo flottant** : écoutez vos médias tout en continuant à naviguer dans vos dossiers.
+* **Éditeur de texte intégré** : modifiez vos fichiers `.txt`, `.md`, `.json`, `.js`, etc. directement depuis le navigateur.
+* **Statistiques du Drive** : visualisez l'espace utilisé et la répartition par type de fichier.
 
-| Feature                    | Support                  | UI                                    | JavaScript API                                        |
-|----------------------------|--------------------------|---------------------------------------|-------------------------------------------------------|
-| Login using Webhook URL    | ✅                        | Setup page                            | `new DisboxFileManager(webhookUrl)`                               |
-| Upload files               | ✅                        | "Upload file" button                  | `uploadFile(path, file, onProgress)`                  |
-| Create folders             | ✅                        | "New folder" button                   | `createDirectory(path)`                               |
-| Download files             | ✅                        | "Download" column                     | `downloadFile(path, fileSystemWritable, onProgress)`  |
-| Share files             | ✅                        | "Share" column                     | `getAttachmentUrls(path)`  |
-| Delete files/empty folders | ✅                        | "Delete" column                       | `deleteFile(path, onProgress)`                        |
-| Rename                     | ✅                        | Double-click name column             | `renameFile(path, newName)`                           |
-| Show folder                | ✅                        | Double-click row (except name column) | `getChildren(path)`                                   |
-| Sort              | ✅ UI Only                | Click column header                  | -                                                     |
-| Filter              | ✅ UI Only                | Click 3 dots on column headers                  | -                                                     |
-| Search                     | ✅ UI Only                | Search bar                            | -                                                     |
-| File icons      | ✅ UI Only             | On the left of the file name                                     | -                                                     |
-| Move                       | ⚠️ Coming soon | -                                     | `moveFile(path, newParentPath)` (Untested)            |
-| Edit files                 | ⚠️ Coming soon | -                                     | `uploadFile(path, file, onProgress)` (Untested)       |
-| Right-click menu      | ❌Coming soon (UI Only)   | -                                     | -                                                     |
-| Mobile      | ❌Coming soon (UI Only)   | -                                     | -                                                     |
-| Delete non-empty folders   | ❌                        | -                                     | -                                                     |
-| Upload folders             | ❌                        | -                                     | -                                                     |
-| Download folders           | ❌                        | -                                     | -                                                     |
+### 🔒 Sécurité, Partage & Multi-Drives
+* **Chiffrement de bout en bout (AES-256)** : chiffrez vos fichiers localement dans le navigateur avant l'envoi sur Discord.
+* **Partage avancé** : créez des liens de partage avec **mot de passe**, **date d'expiration**, **aperçu direct** et **QR Code**.
+* **Multi-Drives & Synchronisation** : gérez plusieurs Webhooks Discord et synchronisez-les via **Connexion Discord (OAuth2)** ou **Code Secret**.
+* **Onglet API & Intégration** : générez du code HTML/CSS prêt à copier pour intégrer une carte de téléchargement ou un aperçu direct (image/vidéo/PDF) sur n'importe quel site web.
 
-...And more!
+### ⚡ Performances & Proxy CORS
+* **Transferts parallélisés** : découpage automatique en morceaux de 7,5 Mo envoyés et téléchargés en parallèle avec affichage de la vitesse en temps réel (`MB/s`).
+* **Proxy CORS privé (Cloudflare Worker)** : script inclus (`cloudflare-worker-proxy.js`) pour télécharger à pleine vitesse sans extension navigateur.
 
-Suggestions and contributions are welcome!
+---
 
-# How it works
+## 🚀 Démarrer en local
 
-In essence, Disbox simply takes your upload files, and splits them to fit in Discord's (25MB) file size limit. It then stores metadata about the file like the file name and path in a separate central database. This allows for a simple way to manage your files and download them back as one chunk.
+```bash
+npm install --legacy-peer-deps
+npm start
+```
 
-## Technical Details
-
-This section will include techincal details about how Disbox is implemented. It exists to help understand why Disbox does requires certain things and what are it's limitations. 
-It also includes challenges in implementing a project like this, for people who are interested.
-
-### Database
-
-Disbox's database only stores file metadata, and the message IDs that contain the attachments for the files. Disbox uses webhook URLs as accounts, which are hashed on the client side. This means that even though disbox has the message ID, it can't access the message itself - so it can't access any of your files.
-
-### Discord API
-
-#### Webhooks
-
-There are 2 main ways to implement this project:
-- Bots: bots have a lot of permissions, and can eliminate the need for a database, storing everything, even metadata, on Discord itself. This is not recommended for 2 reasons:
-    - Storing the metadata on Discord itself would make fetching the file system a much slower process.
-    - It requires every user to create a bot account, which is a hassle, and makes using Disbox a lot more difficult.
-- Webhooks: While webhooks have very minimal permissions, they are very easy to create. This is the main reason Disbox uses webhooks and not bots.
-
-#### CORS
-
-As with any secure site, discord doesn't allow other websites to fetch and download data from the API. This is a big issue, because it blocks the ability to download your files from the web client directly.
-
-There are 2 main ways to solve this, and because both are viable and fit for different use cases, Disbox implements both.
-
-- Proxy: All downloaded are forwarded to an external proxy, which downloads the files and sends them back to the client. Disbox uses the [allOrigins](https://allorigins.win) proxy for this. This option is less secure as it exposes your data to the proxy. It also decreases download speeds as the proxy's server may be slower than Discord' servers.
-
-- Browser extension: Instead of forwarding the requests to an external source, Disbox uses an extension to download the files. This is the recommended option, but it requires a browser extension to be installed by every user, which is not always an option.
+Ouvrez ensuite `http://localhost:3000/web/`.
