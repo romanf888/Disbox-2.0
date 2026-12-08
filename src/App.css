@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --primary-light: rgba(99, 102, 241, 0.12);
+  --success: #10b981;
+  --danger: #ef4444;
+  --surface-dark: #12141c;
+  --surface-card-dark: #1b1e2e;
+  --border-dark: rgba(255, 255, 255, 0.08);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+/* Modern Header / Navbar */
+.modern-navbar {
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  background-color: rgba(18, 20, 28, 0.85) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 0.75rem 1.5rem !important;
+}
+
+.brand-badge {
+  background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: -0.5px;
+}
+
+/* DataGrid Modern Styling */
+.MuiDataGrid-root {
+  border: none !important;
+  font-family: inherit !important;
+  font-size: 0.92rem !important;
+}
+
+.MuiDataGrid-columnHeaders {
+  background-color: rgba(255, 255, 255, 0.02) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.05em;
+}
+
+.MuiDataGrid-row {
+  transition: background-color 0.18s ease, transform 0.15s ease !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04) !important;
+}
+
+.MuiDataGrid-row:hover {
+  background-color: rgba(99, 102, 241, 0.07) !important;
+  cursor: pointer;
+}
+
+.MuiDataGrid-cell {
+  border-bottom: none !important;
+}
+
+/* Action Toolbar */
+.toolbar-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 0.6rem 1rem;
+  margin: 0.5rem 1rem;
+}
+
+/* Modern Button Hover */
+.btn-modern-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+  border: none !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+  padding: 0.5rem 1.2rem !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35) !important;
+  transition: all 0.2s ease !important;
+}
+
+.btn-modern-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45) !important;
+}
+
+.btn-modern-secondary {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: inherit !important;
+  font-weight: 500 !important;
+  border-radius: 8px !important;
+  padding: 0.5rem 1rem !important;
+  transition: all 0.2s ease !important;
+}
+
+.btn-modern-secondary:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Breadcrumb / PathParts */
+.breadcrumb-container {
+  display: flex;
+  align-items: center;
+  padding: 0.4rem 1.25rem;
+  font-size: 0.9rem;
+}
+
+.breadcrumb-item-btn {
+  font-weight: 500 !important;
+  color: #94a3b8 !important;
+  text-transform: none !important;
+  border-radius: 6px !important;
+  padding: 2px 8px !important;
+}
+
+.breadcrumb-item-btn:hover {
+  color: #6366f1 !important;
+  background-color: rgba(99, 102, 241, 0.08) !important;
+}
+
+.breadcrumb-separator {
+  color: #64748b;
+  margin: 0 4px;
+}
+
+.no-width {
+  width: 0 !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+}
+
+.no-seperator .MuiDataGrid-columnSeparator--sideRight {
+  display: none !important;
+}
+
+.icon-cell {
+  min-width: 38px !important;
+  width: 38px !important;
+  justify-content: center !important;
+}
